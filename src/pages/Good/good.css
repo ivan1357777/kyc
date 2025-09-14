@@ -1,0 +1,329 @@
+.good-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Changed from center to allow content to flow */
+  background: url('../../Images/b5.jpg') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 20px 20px 50px 20px; /* Added more padding at bottom */
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto; /* Ensure vertical scrolling is enabled */
+}
+
+.good-container {
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  max-width: 100%;
+  width: 100% !important;
+  max-width: 70% !important;
+  text-align: center;
+  z-index: 2;
+  color: #fff;
+  overflow: auto; /* Allow container to scroll if needed */
+  position: relative;
+  transition: all 0.3s ease;
+  font-size: x-large;
+  margin: 50px 0; /* Add vertical margin to ensure content isn't cut off */
+}
+
+/* For small screens (Mobile) */
+@media screen and (max-width: 768px) {
+  .good-page {
+      min-height: calc(var(--vh, 1vh) * 100); /* Changed from height to min-height */
+      padding-bottom: 50px; /* Add padding at the bottom */
+      align-items: flex-start; /* Ensure alignment allows content to flow */
+  }
+
+  .good-container {
+      width: 90%;
+      padding: 15px;
+      font-size: 14px;
+      margin: 30px 0 50px 0; /* Add more margin at bottom */
+  }
+
+  .upload-file {
+      width: 100%;
+      font-size: 14px;
+      padding: 8px;
+  }
+}
+
+/* For very small screens (Extra small mobile devices like phones in portrait) */
+@media screen and (max-width: 480px) {
+  .good-page {
+      padding-bottom: 70px; /* Even more padding for smallest screens */
+      overflow-y: auto !important; /* Force vertical scrolling */
+  }
+  
+  .good-container {
+      width: 95%;
+      padding: 10px;
+      font-size: 12px;
+      margin-bottom: 60px; /* More bottom margin for small screens */
+  }
+
+  .upload-file {
+      font-size: 12px;
+      padding: 6px;
+  }
+}
+
+/* For larger screens (Tablet or above) */
+@media screen and (min-width: 1024px) {
+  .good-container {
+      width: 30%;
+      padding: 25px;
+      font-size: x-large;
+  }
+}
+
+.upload-file {
+  display: inline-block;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%;
+  height: 1.5rem;
+  box-sizing: border-box;
+  font-size: 16px;
+  color: #666;
+  padding: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  background: #f1f1f1;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+/* Image styling for uploaded file */
+.uploaded-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Base (desktop-up) styling for close button */
+.close-btn {
+  position: absolute;
+  top: 1rem;      /* 16px from the top */
+  right: 1rem;    /* 16px from the right */
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+  z-index: 10;
+}
+
+.close-btn:hover {
+  color: #ffeb3b;
+  transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .close-btn {
+    top: 0.5rem;      /* 8px */
+    right: 0.5rem;    /* 8px */
+    font-size: 1.2rem;
+    padding: 0.3rem;
+  }
+}
+
+.fullscreen-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.fullscreen-modal img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* Approved Images Page Styles (Added as requested) */
+.approved-images-container {
+  padding: 20px;
+  text-align: center;
+}
+
+.images-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 20px 0 30px 0; /* Added bottom margin */
+  justify-items: center;
+  width: 100%;
+  overflow: visible; /* Allow grid content to be fully visible */
+}
+
+.image-item img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.pagination {
+  margin-top: 20px;
+}
+
+.pagination button {
+  margin: 0 5px;
+  padding: 8px 12px;
+  border: none;
+  background-color: #eee;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.pagination button:hover {
+  background-color: #ddd;
+}
+
+.pagination button.active {
+  background-color: #ffeb3b;
+  font-weight: bold;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.thumbnail {
+  width: 200px !important;
+  height: 150px !important;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Center each image horizontally within the container */
+.pending-image-item img,
+.image-item img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.claim-rewards-section {
+  margin: 20px 0 30px 0; /* Increased bottom margin */
+  padding: 15px;
+  background: rgba(255, 235, 59, 0.1);
+  border: 1px solid #ffeb3b;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.claim-rewards-section h3 {
+  margin-bottom: 15px;
+}
+
+.user-profile {
+  margin-bottom: 30px; /* Add margin after user profile */
+}
+
+.user-profile p {
+  color: #fff;
+  font-size: 1.1em;
+  margin-bottom: 0.8em;
+  padding: 0.7em 1em;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.3s ease-in-out;
+}
+
+.user-profile strong {
+  color: #ffeb3b;
+}
+
+.countdown {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 20px; /* Ensure space after countdown */
+  text-align: center;
+  color: red;
+}
+
+/* Fix for potential scroll issues with body and html */
+html, body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-y: auto !important;
+  position: relative;
+}
+
+/* Heart like styles */
+.icon-btn {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.heart-btn { color: #ff6b88; }
+.heart-btn .heart-icon { width: 24px; height: 24px; }
+.heart-btn:hover { transform: translateY(-1px); }
+.heart-btn:active { transform: scale(0.96); }
+.heart-btn.is-active { color: #ff1744; } /* red when liked */
+.heart-btn .heart-icon path { transition: fill 120ms ease, stroke 120ms ease; }
+
+.comment-delete-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 2px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+.comment-delete-btn:hover { transform: scale(1.05); }
+
+/* Approved Images → make comment input & POST full width */
+.approved-images-container .images-grid {            /* override center */
+  justify-items: stretch;
+}
+
+.approved-images-container .image-item,
+.approved-images-container .confession-comments,
+.approved-images-container .comments-list {
+  width: 100%;
+}
+
+.approved-images-container .confession-comments .input-text,
+.approved-images-container .confession-comments input[type="text"] {
+  width: 100% !important;
+  max-width: none;
+  box-sizing: border-box;
+  display: block;
+}
+
+.approved-images-container .confession-comments .btn {
+  width: 100% !important;
+  max-width: none;
+  display: block;
+}

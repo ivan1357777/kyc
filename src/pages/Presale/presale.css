@@ -1,0 +1,321 @@
+/* Main container for the presale page */
+.presale-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: url('../../Images/b8.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-attachment: fixed;
+  z-index: 1;
+  position: relative;
+}
+
+.presale-container {
+  position: relative;
+  background-color: rgba(0,0,0,0.8);
+  padding: 20px;
+  padding-top: 50px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  max-width: 90%;
+  width: 70%;
+  text-align: center;
+  z-index: 2;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Style for each section & footer to create a centered card effect */
+.presale-page section,
+.presale-page footer {
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 70%;
+  margin: 20px auto;
+  text-align: center;
+  position: relative;
+}
+
+/* Headings and text */
+h1, h2 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+p, li {
+  color: #ddd;
+  font-size: 20px;
+}
+
+/* Countdown timer styling */
+.countdown {
+  margin: 20px 0;
+  font-size: 20px;
+  color: #fff;
+}
+
+/* Progress container & progress bar styling */
+.progress-container {
+  margin: 20px 0;
+  text-align: left;
+}
+
+.progress-bar {
+  width: 100%;
+  background-color: #444;
+  border-radius: 5px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #4caf50;
+  width: 0%;
+  transition: width 0.5s ease-in-out;
+}
+
+/* Table styling for presale phases & investor program */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+table, th, td {
+  border: 1px solid #ddd;
+}
+
+th, td {
+  padding: 12px;
+  color: #fff;
+}
+
+/* Ordered list styling for the "How to Buy" section */
+ol {
+  text-align: left;
+  margin: 20px auto;
+  max-width: 600px;
+  color: #ddd;
+}
+
+/* Unordered list styling for other sections */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul li {
+  margin: 10px 0;
+}
+
+/* Security notice text */
+.security-notice {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #ffcc00;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .presale-page section,
+  .presale-page footer {
+    width: 90%;
+    padding: 15px;
+  }
+  .close-btn-presale {
+    top: 5px;
+    right: 5px;
+    font-size: 1.2rem;
+    padding: 0.3rem;
+  }
+}
+
+/* Base (desktop-up) styling for close button */
+.close-btn-presale {
+  position: absolute;
+  top: 1rem;      /* 16px from the top of .presale-page */
+  right: 1rem;    /* 16px from the right edge */
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+  z-index: 10;
+}
+.close-btn-presale:hover {
+  color: #ffeb3b;
+  transform: scale(1.2);
+}
+
+/* Tweak for tablets and phones */
+@media screen and (max-width: 768px) {
+  .close-btn-presale {
+    top: 0.5rem;      /* 8px from the top */
+    right: 0.5rem;    /* 8px from the right */
+    font-size: 1.2rem;
+    padding: 0.3rem;
+  }
+}
+
+.buy-amount-input {
+  width: 99%;
+}
+
+/* Styling for buy amount input section */
+.buy-amount-input {
+  margin: 1.5rem auto;
+  max-width: 100%;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 8px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.buy-amount-input label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.buy-amount-input input {
+  width: 50%;
+  padding: 0.75rem;
+  font-size: 1.1rem;
+  text-align: center;
+  margin: 0.5rem 0;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.buy-amount-input p {
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+/* Styling for withdraw section */
+.withdraw-section {
+  max-width: none; 
+  width: 100%;
+  text-align: center;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.withdraw-section h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+/* Make withdraw input container match buy input styling */
+.withdraw-input-container {
+  display: block; /* Change from flex to block for similar layout to buy */
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.withdraw-section label {
+  display: block; /* Make label display as block like in buy section */
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Withdraw section input field: width 50% and center */
+.withdraw-section input {
+  width: 50%;
+  margin: 0.5rem auto;
+  display: block;
+  padding: 0.75rem;
+  font-size: 1.1rem;
+  text-align: center;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.withdraw-section p {
+  margin: 0.5rem 0;
+  color: #ddd;
+}
+
+.withdraw-section p span {
+  font-weight: bold;
+}
+
+/* Button styling: yellow color and border for all .btn */
+.btn {
+  width: 100%;
+  max-width: none;
+  margin: 0.5rem auto;
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: #ffe600; /* yellow text */
+  border: 1.5px solid #ffe600; /* yellow border */
+  background-color: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Button hover: slightly darker yellow */
+.btn:hover {
+  color: #ffd700;
+  border-color: #ffd700;
+  background-color: transparent;
+}
+
+/* Button disabled: faded yellow */
+.btn:disabled {
+  color: #cccccc;
+  border-color: #cccccc;
+  background-color: transparent;
+  cursor: not-allowed;
+}
+
+/* Share button: center and 100% width */
+.share-button {
+  width: 100%;
+  max-width: none;
+  margin: 1rem auto;
+  display: block;
+  text-align: center;
+}
+
+/* Share button exception */
+.share-button {
+  max-width: 250px;
+}
+
+/* Payment method selector */
+.payment-method-selector {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.payment-method-selector label {
+  margin-right: 8px;
+  color: #fff;
+}
+
+.payment-method-selector select {
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}

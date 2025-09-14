@@ -1,0 +1,197 @@
+/* help.css */
+
+.help-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Changed from center to allow content to flow */
+  background: url('../../Images/b9.jpg') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 20px 20px 50px 20px; /* Added bottom padding */
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  z-index: 1;
+  overflow-x: hidden;
+  overflow-y: auto; /* Ensure vertical scrolling is enabled */
+  position: relative;
+}
+
+.help-container {
+  position: relative;
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  margin: 40px 0 60px 0; /* Add vertical margins */
+  overflow: auto; /* Allow scrolling within container if needed */
+}
+
+@media screen and (min-width: 1024px) {
+  .help-container {
+    width: 70vw !important;
+    max-width: 70vw !important;
+    min-width: 0;
+    padding: 25px;
+    font-size: x-large;
+  }
+}
+
+/* Tablet view - improved */
+@media screen and (max-width: 1024px) {
+  .help-page {
+    align-items: flex-start;
+    padding-bottom: 50px;
+    overflow-y: auto !important;
+  }
+  
+  .help-container {
+    width: 80% !important;
+    max-width: 80% !important;
+    padding: 20px;
+    font-size: large;
+    margin: 30px 0 50px 0;
+    overflow: auto;
+  }
+}
+
+/* Small screens (up to 768px) */
+@media screen and (max-width: 768px) {
+  .help-page {
+    min-height: calc(var(--vh, 1vh) * 100);
+    padding-bottom: 50px;
+    align-items: flex-start;
+    overflow-y: auto !important;
+  }
+  
+  .help-container {
+    width: 90% !important;
+    max-width: 90% !important;
+    padding: 15px;
+    font-size: 15px;
+    border-radius: 10px;
+    margin: 30px 0 50px 0;
+    box-sizing: border-box;
+  }
+  
+  .close-btn {
+    top: 10px;
+    right: 10px;
+    left: auto;
+    font-size: 18px;
+    padding: 0.3rem;
+  }
+}
+
+/* Extra-small screens (up to 480px) */
+@media screen and (max-width: 480px) {
+  .help-page {
+    padding-bottom: 70px;
+    overflow-y: auto !important;
+  }
+  
+  .help-container {
+    width: 95% !important;
+    max-width: 95% !important;
+    padding: 10px 10px 30px 10px !important;
+    font-size: 13px;
+    border-radius: 10px;
+    margin: 20px auto 60px auto;
+    box-sizing: border-box;
+  }
+  
+  .help-page {
+    overflow-x: hidden !important;
+  }
+  body {
+    overflow-x: hidden !important;
+  }
+  .close-btn {
+    font-size: 16px;
+    top: 10px;
+    right: 10px;
+    left: auto;
+    padding: 0.3rem;
+  }
+}
+
+/* Fix for potential scroll issues with body and html */
+html, body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-y: auto !important;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #ffeb3b;
+  transform: scale(1.2);
+}
+
+@media screen and (max-width: 768px) {
+  .close-btn {
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 1.2rem;
+    padding: 0.3rem;
+  }
+}
+
+h2 {
+  font-size: 2.5em;
+  color: #ffeb3b;
+  margin-bottom: 0.5em;
+  text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.effective-date {
+  color: #ddd;
+  margin-bottom: 1.5em;
+  font-weight: 300;
+}
+
+.policy-content {
+  text-align: left;
+  overflow: visible;
+}
+
+.policy-section {
+  margin-bottom: 1.5rem;
+}
+
+.policy-section h2 {
+  font-size: 1.5em;
+  margin-bottom: 0.75rem;
+}
+
+.policy-section ul {
+  list-style: disc inside;
+  padding-left: 0;
+}
+
+.policy-section li {
+  margin-bottom: 0.5rem;
+}
+
+.policy-section a {
+  color: #1e90ff;
+  text-decoration: underline;
+}
+

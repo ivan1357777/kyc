@@ -1,0 +1,172 @@
+.adminPanel-page {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: url('../../Images/b11.jpg') no-repeat center center;
+    background-size: cover;
+    margin: 0;
+    padding: 50px;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  
+  .adminPanel-container {
+    position: relative;
+    background-color: rgba(0,0,0,0.8);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    max-width: 80%;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+    min-height: 100vh;
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+  
+  /* — Tabbed nav */
+  .adminPanel-container nav {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 1rem;
+  }
+  .adminPanel-container nav button {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    margin-right: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.2s, border-bottom 0.2s;
+  }
+  .adminPanel-container nav button:hover {
+    color: #fff;
+  }
+  /* active tab indicator */
+  .adminPanel-container nav .font-semibold {
+    border-bottom: 2px solid #fff;
+    font-weight: 600;
+  }
+  
+  /* — Search & number inputs */
+  .adminPanel-container input[type="text"],
+  .adminPanel-container input[type="number"] {
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    width: auto;
+  }
+  
+  /* — Table styling */
+  .adminPanel-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+  }
+  .adminPanel-container table th,
+  .adminPanel-container table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+  }
+  .adminPanel-container table th {
+    text-align: left;
+    background: #ffeb3b;
+    font-weight: 600;
+    color: #333;
+    width: 97%;
+  }
+  
+  /* “View History” link-style button */
+  .underline {
+    color: #333;
+    cursor: pointer;
+    padding: 5px;
+    background-color: #ffeb3b;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+    box-shadow: #ffeb3b 0px 0px 5px;
+  }
+  
+  /* — Lists */
+  .adminPanel-container ol {
+    list-style: decimal inside;
+    padding-left: 0;
+    margin-bottom: 1rem;
+  }
+  
+  /* — Responsive tweaks */
+  @media screen and (max-width: 768px) {
+    .adminPanel-page {
+      height: calc(var(--vh, 1vh) * 100);
+    }
+    .adminPanel-container {
+      width: 80%;
+      padding: 15px;
+    }
+  }
+  
+ /* Base (desktop-up) styling for close button */
+.close-btn {
+  position: absolute;
+  top: 1rem;      /* 16px from the top */
+  right: 1rem;    /* 16px from the right */
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  color: red;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+  z-index: 10;
+}
+
+.close-btn:hover {
+  color: #ffeb3b;
+  transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .close-btn {
+    top: 0.5rem;      /* 8px */
+    right: 0.5rem;    /* 8px */
+    font-size: 1.2rem;
+    padding: 0.3rem;
+  }
+}
+
+.close-btn {
+  top: 20px;
+  left: 45%;
+  font-size: 18px;
+}
+
+
+/* Media Queries for smaller devices (mobiles) */
+@media (max-width: 480px) {
+.close-btn {
+  font-size: 16px;
+  top: 10px;
+  right: 10px;
+}
+}
+
+/* default button */
+.select-btn {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* when selectedUserId matches this row’s user.id */
+.select-btn.selected {
+  background-color: #28a745;
+  color: #fff;
+  border-color: #28a745;
+}

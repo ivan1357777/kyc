@@ -1,0 +1,118 @@
+.help-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('../../Images/b9.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    z-index: 1;
+  }
+  
+  .help-container {
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.85);
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 900px;
+    width: 100%;
+    text-align: left;
+    z-index: 2;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+  
+  .close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.5rem;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  
+  .close-btn:hover {
+    color: #ffeb3b;
+    transform: scale(1.2);
+  }
+  
+  .help-container h1 {
+    font-size: 2.8rem;
+    color: #ffeb3b;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+  }
+  
+  .effective-date {
+    color: #ddd;
+    margin-bottom: 2rem;
+    font-style: italic;
+    font-weight: 300;
+  }
+  
+  .policy-section {
+    margin-bottom: 2rem;
+  }
+  
+  .policy-section h2 {
+    font-size: 1.8rem;
+    color: #ffeb3b;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  }
+  
+  .policy-section p {
+    margin-bottom: 1rem;
+    color: #eee;
+    line-height: 1.6;
+  }
+  
+  .policy-section ul {
+    list-style: disc inside;
+    margin-left: 1rem;
+  }
+  
+  .policy-section ul ul {
+    list-style: circle inside;
+    margin-left: 1.5rem;
+  }
+  
+  .policy-section li {
+    margin-bottom: 0.5rem;
+    color: #ddd;
+    line-height: 1.5;
+  }
+  
+  .policy-section a {
+    color: #1e90ff;
+    text-decoration: underline;
+  }
+  
+  .policy-section code {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffeb3b;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+  }
+  
+  @media screen and (max-width: 768px) {
+    .help-container {
+      padding: 20px;
+    }
+    .help-container h1 {
+      font-size: 2.2rem;
+    }
+    .policy-section h2 {
+      font-size: 1.4rem;
+    }
+  }
+  

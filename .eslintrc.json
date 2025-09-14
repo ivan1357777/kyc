@@ -1,0 +1,13 @@
+{
+    "extends": ["react-app", "react-app/jest"],
+    "rules": {
+      "no-restricted-syntax": [
+        "warn",
+        {
+          "selector": "JSXOpeningElement[name.name='img']",
+          "message": "Use <SafeImg /> instead of <img> for dynamic/untrusted images."
+        }
+      ]
+    }
+  }
+  

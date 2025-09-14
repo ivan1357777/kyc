@@ -1,0 +1,80 @@
+{
+  "name": "kyc-demo",
+  "version": "0.1.0",
+  "homepage": "https://ivan1357777.github.io/kyc_project",
+  "private": true,
+  "dependencies": {
+    "@coral-xyz/anchor": "0.30.0",
+    "@fancyapps/ui": "^5.0.36",
+    "@keystonehq/sdk": "^0.22.1",
+    "@keystonehq/sol-keyring": "^0.20.0",
+    "@netlify/neon": "^0.1.0",
+    "@project-serum/anchor": "^0.26.0",
+    "@react-oauth/google": "^0.12.2",
+    "@solana/spl-token": "^0.4.13",
+    "@solana/wallet-adapter-base": "^0.9.26",
+    "@solana/wallet-adapter-phantom": "^0.9.27",
+    "@solana/wallet-adapter-react": "^0.15.38",
+    "@solana/wallet-adapter-react-ui": "^0.9.38",
+    "@solana/wallet-adapter-wallets": "^0.19.36",
+    "@solana/web3.js": "^1.98.0",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "assert": "^2.1.0",
+    "axios": "^1.7.9",
+    "bcryptjs": "^3.0.2",
+    "buffer": "^6.0.3",
+    "crypto-js": "^4.2.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "react": "^18.2.0",
+    "react-admin": "^5.1.4",
+    "react-dom": "^18.2.0",
+    "react-google-recaptcha": "^3.1.0",
+    "react-helmet": "^6.1.0",
+    "react-qr-reader": "^3.0.0-beta-1",
+    "react-router-dom": "^6.26.2",
+    "react-scripts": "^5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "start": "craco start",
+    "build": "craco build",
+    "build:login": "webpack --config webpack.login.js",
+    "test": "craco test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.26.9",
+    "@babel/preset-react": "^7.26.3",
+    "@craco/craco": "^7.1.0",
+    "babel-loader": "^10.0.0",
+    "crypto-browserify": "^3.12.1",
+    "gh-pages": "^6.3.0",
+    "process": "^0.11.10",
+    "stream-browserify": "^3.0.0",
+    "tailwindcss": "^3.4.17",
+    "webpack-cli": "^6.0.1"
+  }
+}

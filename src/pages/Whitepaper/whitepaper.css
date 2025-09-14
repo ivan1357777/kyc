@@ -1,0 +1,119 @@
+/* Main container for the whitepaper page */
+.whitepaper-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: url('../../Images/b8.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-attachment: fixed;
+  z-index: 1;
+  position: relative;
+  color: #fff; /* Ensure text is visible on dark backgrounds */
+  overflow-y: auto; /* Allow scrolling if content exceeds container */
+}
+
+/* Style for each section to create a centered card effect */
+.whitepaper-page .section {
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  width: 70%;
+  max-width: 800px;
+  margin: 20px auto;
+  text-align: center;
+  position: relative;
+}
+
+/* Headings and text */
+h1, h2 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+p, li {
+  color: #ddd;
+  font-size: 20px;
+}
+
+/* Ordered list styling */
+ol {
+  text-align: left;
+  margin: 20px auto;
+  max-width: 600px;
+  color: #ddd;
+}
+
+/* Unordered list styling */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul li {
+  margin: 10px 0;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .whitepaper-page .section {
+    width: 90%;
+    padding: 15px;
+  }
+  .close-btn {
+    top: 5px;
+    right: 5px;
+    font-size: 1.2rem;
+    padding: 0.3rem;
+  }
+}
+
+/* Base (desktop-up) styling for close button */
+.close-btn {
+  position: absolute;
+  top: 1rem;      /* 16px from the top of .whitepaper-page */
+  right: 1rem;    /* 16px from the right edge */
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+  z-index: 10;
+}
+.close-btn:hover {
+  color: #ffeb3b;
+  transform: scale(1.2);
+}
+
+/* Tweak for tablets and phones */
+@media screen and (max-width: 768px) {
+  .close-btn {
+    top: 0.5rem;      /* 8px from the top */
+    right: 0.5rem;    /* 8px from the right */
+    font-size: 1.2rem;
+    padding: 0.3rem;
+  }
+}
+
+.whitepaper-footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ccc;
+  font-size: 0.9rem;
+  color: #555;
+}
+.whitepaper-footer a {
+  color: #007bff;
+  text-decoration: none;
+}
+.whitepaper-footer a:hover {
+  text-decoration: underline;
+}

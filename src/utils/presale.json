@@ -1,0 +1,127 @@
+{
+  "version": "0.1.0",
+  "name": "presale",
+  "instructions": [
+    {
+      "name": "initializePresale",
+      "accounts": [
+        { "name": "presale", "isMut": true, "isSigner": false },
+        { "name": "admin", "isMut": true, "isSigner": true },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "mint", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "totalTokens", "type": "u64" },
+        { "name": "tokenPrice", "type": "u64" },
+        { "name": "withdrawalFeeBps",     "type": "u16"  },
+        { "name": "transferFeeBps",       "type": "u16"  }
+      ]
+    },
+    {
+      "name": "buyTokens",
+      "accounts": [
+        { "name": "presale", "isMut": true, "isSigner": false },
+        { "name": "buyer", "isMut": true, "isSigner": true },
+        { "name": "mint", "isMut": true, "isSigner": false },
+        { "name": "buyerTokenAccount", "isMut": true, "isSigner": false },
+        { "name": "presaleAuthority", "isMut": false, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "buyerState", "isMut": true, "isSigner": false },
+        { "name": "tokenProgram", "isMut": false, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "amount", "type": "u64" }
+      ]
+    },
+    {
+      "name": "closePresale",
+      "accounts": [
+        { "name": "presale", "isMut": true, "isSigner": false },
+        { "name": "admin", "isMut": true, "isSigner": true },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdrawTokens",
+      "accounts": [
+        { "name": "presale",                "isMut": true,  "isSigner": false },
+        { "name": "presaleAuthority",       "isMut": false, "isSigner": false },
+        { "name": "mint",                   "isMut": true,  "isSigner": false },
+        { "name": "vaultTokenAccount",      "isMut": true,  "isSigner": false },
+        { "name": "destination",            "isMut": true,  "isSigner": false },
+        { "name": "platformFeeTokenAccount","isMut": true,  "isSigner": false },
+        { "name": "tokenProgram",           "isMut": false, "isSigner": false }
+      ],
+      "args": [{ "name": "amount", "type": "u64" }]
+    },    
+    {
+      "name": "withdrawSol",
+      "accounts": [
+        { "name": "presale", "isMut": true, "isSigner": false },
+        { "name": "recipient", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "amount", "type": "u64" }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Presale",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "admin", "type": "publicKey" },
+          { "name": "totalTokens", "type": "u64" },
+          { "name": "tokensSold", "type": "u64" },
+          { "name": "tokenPrice", "type": "u64" },
+          { "name": "mint", "type": "publicKey" },
+          { "name": "vault", "type": "publicKey" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "BuyerState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "buyer", "type": "publicKey" },
+          { "name": "tokensPurchased", "type": "u64" }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "PresaleInitialized",
+      "fields": [
+        { "name": "totalTokens", "type": "u64", "index": false },
+        { "name": "tokenPrice", "type": "u64", "index": false },
+        { "name": "mint", "type": "publicKey", "index": false },
+        { "name": "vault", "type": "publicKey", "index": false }
+      ]
+    },
+    {
+      "name": "TokensPurchased",
+      "fields": [
+        { "name": "buyer", "type": "publicKey", "index": false },
+        { "name": "amount", "type": "u64", "index": false },
+        { "name": "tokensSold", "type": "u64", "index": false }
+      ]
+    }
+  ],
+  "errors": [
+    { "code": 6000, "name": "InsufficientTokens", "msg": "Not enough tokens available" },
+    { "code": 6001, "name": "InvalidAmount", "msg": "Invalid amount" },
+    { "code": 6002, "name": "CalculationError", "msg": "Calculation error" },
+    { "code": 6003, "name": "InvalidMintAuthority", "msg": "Invalid mint authority" }
+  ],
+  "metadata": {
+    "address": "CQrfC25gmpxo8Fm4zGf8aYFyzqexoyZqJL76Cw1HT4En"
+  }
+}

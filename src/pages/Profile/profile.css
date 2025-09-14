@@ -1,0 +1,987 @@
+/* Profile page container */
+.profile-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Changed from center to allow content to flow */
+  background: url('../../Images/b9.jpg') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 20px 20px 70px 20px; /* Added more padding at bottom */
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto; /* Ensure vertical scrolling is enabled */
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  z-index: 1;
+}
+
+/* Profile card */
+.profile-container {
+  position: relative;
+  background-color: rgba(0,0,0,0.8); /* Darker background */
+  padding: 30px;
+  padding-top: 60px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  max-width: 90%;
+  width: 100%;
+  max-width: 70%;
+  text-align: center;
+  z-index: 2;
+  color: #fff;
+  overflow: visible; /* Allow badges to fit inside */
+  position: relative;
+  margin: 40px 0 60px 0; /* Add vertical margins */
+}
+
+/* Base (desktop-up) styling for close button */
+.close-btn {
+  position: absolute;
+  top: 1rem;      /* 16px from the top */
+  right: 1rem;    /* 16px from the right */
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+  z-index: 10;
+}
+
+.close-btn:hover {
+  color: #ffeb3b;
+  transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .close-btn {
+    top: 0.5rem;      /* 8px */
+    right: 0.5rem;    /* 8px */
+    font-size: 1.2rem;
+    padding: 0.3rem;
+  }
+}
+
+/* Media Queries for medium-sized screens (tablets) */
+@media screen and (max-width: 768px) {
+  .profile-page {
+    min-height: calc(var(--vh, 1vh) * 100);
+    padding: 10px 10px 60px 10px; /* Reduce padding for smaller screens, but keep bottom padding */
+    overflow-y: auto !important; /* Force vertical scrolling */
+  }
+
+  .profile-container {
+    width: 80%;
+    padding: 15px;
+  }
+
+  .close-btn {
+    top: 20px;
+    left: 45%;
+    font-size: 18px;
+  }
+}
+
+/* Media Queries for smaller devices (mobiles) */
+@media (max-width: 480px) {
+  .profile-page {
+    padding-bottom: 80px; /* Even more padding for smallest screens */
+    overflow-y: auto !important; /* Force vertical scrolling */
+  }
+  
+  .profile-container {
+    width: 100% !important;
+    max-width: 80% !important;
+    padding: 10px 0 30px 0 !important; /* Keep bottom padding */
+    font-size: 13px;
+    border-radius: 10px;
+    margin: 20px auto 40px auto; /* Add vertical margins */
+    box-sizing: border-box;
+  }
+  
+  .close-btn {
+    font-size: 16px;
+    top: 10px;
+    right: 10px;
+  }
+}
+
+/* For larger screens (Tablet or above) */
+@media screen and (min-width: 1024px) {
+  .profile-container {
+    width: 70%;
+    padding: 25px;
+    font-size: x-large;
+  }
+}
+
+/* Fix for potential scroll issues with body and html */
+html, body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-y: auto !important;
+  position: relative;
+}
+
+/* Headings */
+h1 {
+  font-size: 2.5em;
+  color: #fff;
+  margin-bottom: 0.5em;
+  text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+h3 {
+  color: #ddd;
+  margin-bottom: 1.5em;
+  font-weight: 300;
+}
+
+/* Profile details layout */
+.profile-details {
+  margin-top: 2em;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Updated profile picture container */
+.profile-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2em;
+  width: 100%;
+  text-align: center;
+}
+
+.profile-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ffeb3b;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease-in-out, border-color 0.3s ease-in-out;
+  margin: 0 auto 1rem; /* Center horizontally and add bottom margin */
+}
+
+.profile-img:hover {
+  transform: scale(1.1);
+  border-color: #fff;
+}
+
+.placeholder {
+  width: 160px;
+  height: 160px;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ccc;
+  font-size: 18px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+input[type="file"] {
+  margin-top: 15px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px;
+  width: 80%;
+  max-width: 300px;
+}
+
+/* Updated file upload styling */
+.upload-file {
+  display: block;
+  margin: 0.5rem auto;
+  width: 80%;
+  max-width: 220px;
+  padding: 8px 10px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 235, 59, 0.4);
+  border-radius: 8px;
+  color: #ddd;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.upload-file:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+  border-color: #ffeb3b;
+}
+
+/* User info form */
+.user-info {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 1.5em;
+}
+
+.user-info label {
+  display: block;
+  color: #ffeb3b;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9em;
+}
+
+.user-info p,
+.user-info input {
+  color: #fff;
+  font-size: 1.1em;
+  margin-bottom: 0.8em;
+  padding: 0.7em 1em;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.3s ease-in-out;
+}
+
+.user-info input:focus {
+  outline: none;
+  border-color: #ffeb3b;
+  box-shadow: 0 0 8px rgba(255, 235, 59, 0.3);
+}
+
+.user-info input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Action buttons */
+.btn {
+  background: linear-gradient(to right, #ffce00, #ffeb3b);
+  color: #222;
+  padding: 0.8em 2em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background 0.3s ease-in-out, transform 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover {
+  background: linear-gradient(to right, #ffeb3b, #fff06b);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.button-group {
+  margin-top: 2em;
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+}
+
+.button-group button {
+  padding: 0.7em 1.5em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.button-group button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.logout-button {
+  background-color: #555;
+  color: #fff;
+}
+
+.delete-button {
+  background-color: #d32f2f;
+  color: #fff;
+}
+
+/* File upload styling */
+.upload-file {
+  display: inline-block;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%;
+  height: 2rem;
+  box-sizing: border-box;
+  font-size: 16px;
+  color: #666;
+  padding: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  background: #f1f1f1;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.uploaded-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.phone-input-wrapper {
+  width: 30%;
+}
+
+.phone-number-input {
+  width: 100%;
+}
+
+/* Badge styling */
+.badge-item {
+  display: inline-block;
+  border-radius: 12px;
+  text-align: center;
+  width: 140px;
+  transition: all 0.3s ease;
+  padding: 15px !important;
+  margin: 10px !important;
+  background-color: rgba(30, 41, 59, 0.7);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.badge-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.badge-item.earned {
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.badge-item.locked {
+  color: #aaa;
+  opacity: 0.7;
+  filter: grayscale(0.8);
+}
+
+.badge-item img {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.badge-item.earned img {
+  filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.6));
+}
+
+.badge-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Center the list of badges */
+.badges-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 15px;
+  margin-top: 20px;
+  gap: 16px !important;
+  width: 100%;
+  max-width: 100%;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  overflow-x: unset !important;
+  overflow-y: unset !important;
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex !important;
+}
+
+/* Make each badge a vertical flex container */
+.badges-list .badge-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100em !important;
+  padding: 20px !important;
+  min-width: 110px;
+  max-width: 180px;
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(30,30,30,0.8);
+  border-radius: 8px;
+  padding: 0.75rem 0.5rem;
+  margin: 0.25rem;
+  box-shadow: 0 1px 4px #0004;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Enforce large icon size */
+.badges-list .badge-item .badge-icon {
+  display: block !important;
+  width: 70% !important; /* Increased from 90% */
+  height: 70% !important; /* Increased from 90% */
+  object-fit: contain !important;
+}
+
+/* Row layout: 4 badges side by side, centered */
+.all-section .badges-list {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+  padding: 0;
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+}
+
+/* Small icons for row */
+.all-section .badges-list .badge-icon {
+  width: 60% !important; /* Increased from 40% */
+  height: 60% !important; /* Increased from 40% */
+  object-fit: contain !important;
+  margin-bottom: 4px !important;
+}
+
+/* Specifically target the Crypto Investor badges section */
+.badges-section h1, .badges-section h2 {
+  font-size: 1.3rem; /* Reduced from 1.5rem */
+  margin-bottom: 15px;
+  color: #ffeb3b;
+  background: transparent;
+}
+
+/* Make the badge items in the crypto section larger */
+.earned-section .badge-item {
+  transform: scale(1.4); /* Increased from 1.3 */
+  margin: 10px;
+  background: transparent;
+}
+
+.badges-section {
+  text-align: center;
+  margin-top: 16px;        /* space from the card */
+  z-index: 1;              /* just in case */
+  background: transparent;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 1.5rem auto;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.earned-section {
+  background: transparent;
+}
+
+.badges-section.earned-section {
+  background: transparent;
+}
+
+/* Small badge cards */
+.badges-list .badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+  margin: 0;
+}
+
+/* Keep icons small */
+.badges-list .badge-item .badge-icon {
+  width: 50%; /* Increased from 40px */
+  height: 50%; /* Increased from 40px */
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+/* Badge label */
+.badge-name {
+  font-size: 0.7rem; /* Reduced from 0.85rem */
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Always-visible badges under the card */
+.all-section {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.all-section h2 {
+  margin: 0 0 8px;
+  color: #ffeb3b;
+  font-size: 1.1rem;
+}
+
+/* Row layout: 4 badges side by side, centered */
+.all-section .badges-list {
+  flex-wrap: wrap !important;
+  flex-direction: row !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  gap: 12px !important;
+}
+
+/* Badge item styling */
+.all-section .badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 4px;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+.all-section .badge-item.earned {
+  border-radius: 5px;
+  border-color: chartreuse;
+  color: #333;
+}
+
+.all-section .badge-item.locked {
+  opacity: 0.4;
+}
+
+/* Small icons for row */
+.all-section .badges-list .badge-icon {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  margin-bottom: 4px !important;
+}
+
+/* Badge names */
+.all-section .badge-name {
+  font-weight: bold;
+  margin: 0;
+  font-size: 0.65rem;
+  color: #fff;
+}
+
+/* Crypto Investor Badges Section Responsive Design */
+.badges-section.all-section {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.badges-section.all-section h2 {
+  color: #ffeb3b;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.badges-section.all-section .badges-list.landscape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 100%;
+  padding: 0.5rem 0;
+  box-sizing: border-box;
+  overflow-x: unset !important;
+  overflow-y: unset !important;
+}
+
+.badges-section.all-section .badge-item {
+  min-width: 120px;
+  max-width: 180px;
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(30,30,30,0.8);
+  border-radius: 8px;
+  padding: 0.75rem 0.5rem;
+  margin: 0.25rem;
+  box-shadow: 0 1px 4px #0004;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.badges-section.all-section .badge-item:hover {
+  box-shadow: 0 4px 16px #0006;
+  transform: translateY(-4px) scale(1.04);
+}
+
+.badges-section.all-section .badge-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.badges-section.all-section .badge-name {
+  font-weight: 600;
+  color: #ffeb3b;
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  word-break: break-word;
+}
+
+/* Move other badges below the Crypto Investor Badges on mobile */
+@media (max-width: 900px) {
+  .profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .badges-section,
+  .badges-section.all-section,
+  .badges-section.earned-section {
+    width: 100%;
+    max-width: 100%;
+    margin: 1.5rem 0 0 0;
+    padding: 0;
+    position: relative;
+    align-items: center;
+  }
+  .badges-section .badges-list,
+  .badges-section.all-section .badges-list.landscape {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+  .profile-details + .badges-section,
+  .profile-details + .badges-section.all-section,
+  .profile-details + .badges-section.earned-section {
+    margin-top: 2rem;
+  }
+}
+
+/* Ensure no scroll on mobile for badges */
+@media (max-width: 600px) {
+  .badges-section .badges-list,
+  .badges-section.all-section .badges-list.landscape {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+  }
+  .badges-section .badge-item,
+  .badges-section.all-section .badge-item {
+    min-width: 90px;
+    max-width: 100%;
+    padding: 0.5rem 0.25rem;
+    font-size: 0.9rem;
+  }
+  .badges-section .badge-icon,
+  .badges-section.all-section .badge-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .badges-section .badge-name,
+  .badges-section.all-section .badge-name {
+    font-size: 0.85rem;
+  }
+  .profile-details + .badges-section,
+  .profile-details + .badges-section.all-section,
+  .profile-details + .badges-section.earned-section {
+    margin-top: 1.5rem;
+  }
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .profile-container {
+    width: 95%;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+
+  h3 {
+    font-size: 1.2em;
+  }
+
+  .profile-img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .user-info p,
+  .user-info input {
+    font-size: 1em;
+  }
+
+  .btn,
+  .button-group button {
+    font-size: 0.9em;
+  }
+}
+
+/* ————————————————————————————
+   Mobile styles (phone view)
+———————————————————————————— */
+
+/* Small screens (up to 768px) */
+@media screen and (max-width: 768px) {
+  .profile-page {
+      /* allow content to flow and extend vertically */
+      min-height: calc(var(--vh, 1vh) * 100);
+      padding-bottom: 50px;       /* extra bottom space */
+      align-items: flex-start;    /* content starts from top */
+  }
+
+  .profile-container {
+      width: 90% !important;
+      padding: 15px;
+      font-size: 14px;
+      margin: 30px 0 50px 0;      /* top/bottom spacing */
+  }
+  
+  .close-btn {
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 1.2rem;
+    padding: 0.3rem;
+  }
+  
+  h1 {
+    font-size: 2em;
+  }
+
+  h3 {
+    font-size: 1.2em;
+  }
+
+  .profile-img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .user-info p,
+  .user-info input {
+    font-size: 1em;
+  }
+
+  .btn,
+  .button-group button {
+    font-size: 0.9em;
+  }
+}
+
+/* Extra-small screens (up to 480px) */
+@media screen and (max-width: 480px) {
+  .profile-page {
+      padding-bottom: 70px;       /* more bottom padding on tiny phones */
+      overflow-y: auto !important;
+  }
+
+  .profile-container {
+      width: 95% !important;
+      padding: 10px;
+      font-size: 12px;
+      margin-bottom: 60px;        /* push content above any fixed footer */
+  }
+  
+  .close-btn {
+    font-size: 16px;
+    top: 10px;
+    right: 10px;
+  }
+}
+
+.admin-section {
+  margin: 20px 0;
+  padding: 15px;
+  border: 2px solid #ff0000;
+  border-radius: 8px;
+  background-color: rgba(255, 0, 0, 0.1);
+}
+
+.admin-section h2 {
+  color: #ff0000;
+  margin-bottom: 15px;
+}
+
+.admin-section .btn {
+  margin: 5px;
+  background-color: #ff0000;
+  color: white;
+}
+
+.admin-section .btn:hover {
+  background-color: #cc0000;
+}
+
+.admin-stats {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+}
+
+/* Layout the row of badges */
+.admin-badges-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+/* Each badge icon + label */
+.admin-badges-list .badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The icon itself */
+.badge-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+/* The text under each icon */
+.badge-label {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: #ffeb3b;  /* or whatever you prefer */
+  text-align: center;
+}
+
+/* Special Achievement Badges Section */
+.badges-section.special-badges {
+  margin: 2rem auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+.badges-section.special-badges h2 {
+  color: #ffeb3b;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+}
+
+.badges-section.special-badges .badges-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.badges-section.special-badges .badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: transparent;
+  padding: 1rem;
+  margin: 0;
+}
+
+.badges-section.special-badges .badge-item:hover {
+  transform: translateY(-10px) scale(1.05);
+  filter: drop-shadow(0 0 15px rgba(255,235,59,0.4));
+}
+
+.badges-section.special-badges img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
+}
+
+.badges-section.special-badges .badge-name {
+  margin-top: 1rem;
+  color: #ffeb3b;
+  font-weight: bold;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Responsive adjustments for special badges */
+@media screen and (max-width: 768px) {
+  .badges-section.special-badges img {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .badges-section.special-badges .badges-list {
+    padding: 1rem;
+    gap: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .badges-section.special-badges img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .badges-section.special-badges .badge-name {
+    font-size: 0.8rem;
+  }
+  
+  .badges-section.special-badges .badges-list {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+}
+
